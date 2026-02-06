@@ -1,0 +1,146 @@
+/* body {
+  background: url(../images/bj2.jpg) no-repeat fixed center bottom;
+  background-size: 100% 100%;
+  background-origin: border-box;
+} */
+
+.w {
+  width: 1200px;
+  margin: 0 auto;
+  background-color: #fff;
+}
+
+header {
+  height: 84px;
+  border-bottom: 2px solid rgba(172, 226, 231);
+}
+
+/* .logo {
+  position: relative;
+  top: -283px;
+  left: -250px;
+} */
+
+.logo a {
+  font-size: 30px;
+  font-weight: 700;
+  color: rgba(172, 226, 231);
+}
+
+.icon {
+  display: inline-block;
+  vertical-align: middle;
+  height: 80px;
+  background: url(../images/首页.jpg) no-repeat;
+  background-size: 100%;
+  width: 82px;
+}
+
+.registerarea {
+  height: 522px;
+  border: 1px solid rgba(172, 226, 231);
+  margin-top: 20px;
+}
+
+.registerarea h3 {
+  height: 42px;
+  border-bottom: 1px solid rgba(172, 226, 231);
+  background-color: rgb(203, 244, 247);
+  line-height: 42px;
+  padding: 0 10px;
+  font-size: 18px;
+}
+
+.login {
+  font-size: 14px;
+  float: right;
+}
+
+.login a {
+  color: rgba(255, 104, 65);
+}
+
+.reg_form {
+  width: 600px;
+  margin: 50px auto 0;
+
+}
+
+.reg_form ul li label {
+  display: inline-block;
+  width: 88px;
+  text-align: right;
+}
+
+.reg_form ul li {
+  margin-bottom: 20px;
+}
+
+.reg_form ul li .inp {
+  width: 242px;
+  height: 37px;
+  border: 1px solid rgb(172, 226, 231);
+}
+
+.error {
+  color: red;
+}
+
+.success {
+  color: greenyellow;
+}
+
+.success_icon,
+.error_icon {
+  display: inline-block;
+  vertical-align: middle;
+  margin-top: -2px;
+  width: 20px;
+  height: 20px;
+}
+
+.error_icon {
+  background: url(../images/叉叉.png) no-repeat;
+  background-size: 100%;
+}
+
+.success_icon {
+  background: url(../images/对勾.png) no-repeat;
+  background-size: 100%;
+}
+
+.agree input {
+  vertical-align: middle;
+}
+
+.agree {
+  padding-left: 100px;
+}
+
+.agree a {
+  color: #1ba1e6;
+}
+
+.btn {
+  width: 200px;
+  height: 34px;
+  background-color: rgba(255, 104, 65);
+  font-size: 14px;
+  color: #fff;
+  margin: 30px 0 0 90px;
+}
+
+.mod_copyright {
+  text-align: center;
+  padding-top: 20px;
+}
+
+.links {
+  margin-bottom: 15px;
+  color: rgb(172, 226, 231);
+}
+
+.copyright {
+  line-height: 20px;
+  color: rgb(172, 226, 231);
+}

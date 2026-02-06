@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+</head>
+
+<body>
+  <style>
+    .daojishi {
+      height: 170px;
+      width: 300px;
+      background-color: rgba(103, 172, 233, 0.63);
+      border-radius: 20px;
+      line-height: 40px;
+      text-align: center;
+      font-weight: 900;
+    }
+
+    .body {
+      height: 30px;
+      width: 30px;
+      background-color: antiquewhite;
+      margin: 20px;
+
+    }
+
+    .clock span,
+    .clock i {
+      top: auto;
+      color: rgb(76, 238, 17);
+      display: block;
+      text-align: center;
+      line-height: 34px;
+      font-size: 23px;
+      float: left;
+    }
+
+    .clock span {
+      width: 34px;
+      height: 34px;
+      border-radius: 2px;
+    }
+
+    .clock i {
+      width: 20px;
+      font-style: normal;
+    }
+  </style>
+  <button id="shezhi">设置时间</button>
+  <!-- 
+    <div class="daojishi">
+    <div class="head">
+      请设置时间
+    </div>
+    <form action="" class="info" autocomplete="off">
+      <input type="text" class="body">:
+      <input type="text" class="body">:
+      <input type="text" class="body">
+      <button>确定</button>
+    </form>
+  </div>
+ -->
+  <!--   <p class="clock">
+    <span id="hour">00</span>
+    <i>:</i>
+    <span id="minter">00</span>
+    <i>:</i>
+    <span id="second">00</span>
+   </p>
+ -->
+  <div class="tbody"></div>
+  <script>
+    function Modal() {
+      this.madalBox = document.createElement('div')
+      this.madalBox.className = 'daojishi'
+      this.madalBox.innerHTML = ` 
+   <div class="head">
+      请设置时间  <i>x</i>
+    </div>
+    <form action="" class="info" autocomplete="off">
+      <input type="text" class="body" id='1'>:
+      <input type="text" class="body" id='2'>:
+      <input type="text" class="body" id='3'>
+      <button>确定</button>
+    </form>
+`
+    }
+
+
+
+    Modal.prototype.open = function () {
+      document.body.append(this.madalBox)
+      const info = this.madalBox.document.querySelector('.info')
+      const hour = this.madalBox.document.querySelector('#1')
+      const minte = this.madalBox.document.querySelector('#2')
+      const second = this.madalBox.document.querySelector('#3')
+      console.log(hour.value);
+      console.log(minte.value);
+      console.log(second.value);
+      const initData = [
+        {
+          h: hour.value,
+          m: minte.value,
+          s: second.value
+        }
+      ]
+
+      //阻止默认行为和非空判断
+      info.addEventListener('submit', function (e) {
+        e.preventDefault()
+        if (!hour.value || !minte.value || !second.value) {
+          return alert('输入内容不能为空')
+        }
+
+        localStorage.setItem('data', JSON.stringify(initData))
+        const arr = JSON.parse(localStorage.getItem('data')) || []
+        const tbody = document.querySelector('.tbody')
+        function render() {
+          const trArr = arr.map(function (ele) {
+            return ` 
+             <p class="clock">
+                <span id="hour">${ele.h}</span>
+                <i>:</i>
+                <span id="minter">${ele.m}</span>
+                <i>:</i>
+                <span id="second">${ele.s}</span>
+              </p>
+                `
+          })
+          tbody.innerHTML = trArr.join('')
+        }
+        render()
+
+      })
+
+
+
+      this.madalBox.querySelector('i').addEventListener('click', () => {
+        this.close()
+      })
+      this.madalBox.querySelector('button').addEventListener('click', () => {
+        this.close()
+      })
+
+
+      /*       let h = this.madalBox.querySelector('#1').innerHTML
+            let m = this.madalBox.querySelector('#2').innerHTML
+            let s = this.madalBox.querySelector('#3').innerHTML
+            console.log(h, m, s);
+       */
+
+    }
+    document.querySelector('#shezhi').addEventListener('click', () => {
+      const shezhi = new Modal()
+      shezhi.open()
+    })
+    Modal.prototype.close = function () {
+      this.madalBox.remove()
+    }
+
+    setInterval(function () {
+
+
+    }, 1000)
+  </script>
+
+</body>
+
+</html>

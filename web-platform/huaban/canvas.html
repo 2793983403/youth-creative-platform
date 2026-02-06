@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <title>多功能画板</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f7f7f7;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    #canvas-container {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      border: 4px solid #eaeaea;
+      overflow: hidden;
+      background-color: #fff;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    #canvas {
+      width: 100%;
+      height: 100%;
+    }
+
+    .shape {
+      position: absolute;
+      border: 2px solid #666;
+      background-color: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      cursor: move;
+      transition: all 0.3s ease;
+    }
+
+    .shape:hover {
+      transform: scale(1.05);
+    }
+
+    #controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    #controls input,
+    #controls button {
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      background-color: #007bff;
+      color: white;
+      outline: none;
+      transition: background-color 0.3s ease;
+    }
+
+    #controls input[type="color"],
+    #controls input[type="range"] {
+      padding: 0;
+      cursor: pointer;
+      border-radius: 25px;
+    }
+
+    #controls input[type="range"] {
+      width: 200px;
+    }
+
+    #controls input[type="file"] {
+      background-color: #28a745;
+    }
+
+    #controls button:hover {
+      background-color: #0056b3;
+    }
+
+    #text-dialog {
+      display: none;
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      background-color: #fff;
+      z-index: 10;
+    }
+
+    #text-dialog input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+
+    #text-dialog button {
+      padding: 10px 20px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 5px;
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+
+    #text-dialog button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="canvas-container">
+    <canvas id="canvas"></canvas>
+  </div>
+  <div id="controls">
+    <input type="color" id="penColor" value="#000000">
+    <input type="range" id="penWidth" min="1" max="10" value="2">
+    <button onclick="addText()">输入文本</button>
+    <button onclick="addShape('square')">添加方形</button>
+    <button onclick="addShape('circle')">添加圆形</button>
+    <input type="file" id="bgImage" accept="image/*" onchange="setBackgroundImage()">
+  </div>
+  <div id="text-dialog">
+    <input type="text" id="textInput" placeholder="输入文本...">
+    <button onclick="insertText()">确认</button>
+    <button onclick="closeDialog()">取消</button>
+  </div>
+
+  <script>
+    // JavaScript代码将放在这里
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const canvasContainer = document.getElementById('canvas-container');
+    let isDrawing = false;
+    let selectedShape = null;
+    let lastX = 0;
+    let lastY = 0;
+    let scaleFactor = 1.1; // 放大缩小的比例
+    function resizeCanvas() {
+      canvas.width = canvasContainer.offsetWidth;
+      canvas.height = canvasContainer.offsetHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // canvas.width = canvasContainer.offsetWidth;
+    // canvas.height = canvasContainer.offsetHeight;
+
+    // 设置画笔颜色和粗细
+    document.getElementById('penColor').addEventListener('change', function (e) {
+      ctx.strokeStyle = e.target.value;
+    });
+    document.getElementById('penWidth').addEventListener('change', function (e) {
+      ctx.lineWidth = e.target.value;
+    });
+
+    // 开始画线
+    canvas.addEventListener('mousedown', function (e) {
+      isDrawing = true;
+      lastX = e.clientX - canvas.offsetLeft;
+      lastY = e.clientY - canvas.offsetTop;
+      ctx.beginPath();
+      ctx.moveTo(lastX, lastY);
+    });
+
+    // 绘制线条
+    canvas.addEventListener('mousemove', function (e) {
+      if (isDrawing) {
+        let mouseX = e.clientX - canvas.offsetLeft;
+        let mouseY = e.clientY - canvas.offsetTop;
+        ctx.lineTo(mouseX, mouseY);
+        lastX = mouseX;
+        lastY = mouseY;
+        ctx.stroke();
+      }
+    });
+
+    // 结束画线
+    canvas.addEventListener('mouseup', function () {
+      isDrawing = false;
+    });
+
+    // 输入文本
+    function addText() {
+      const dialog = document.getElementById('text-dialog');
+      dialog.style.display = 'block';
+    }
+
+    // 关闭文本输入对话框
+    function closeDialog() {
+      const dialog = document.getElementById('text-dialog');
+      dialog.style.display = 'none';
+      document.getElementById('textInput').value = '';
+    }
+
+    // 将文本插入画布
+    function insertText() {
+      const text = document.getElementById('textInput').value;
+      if (text) {
+        ctx.font = '24px Arial';
+        ctx.fillText(text, lastX, lastY); // 使用鼠标最后的位置
+      }
+      closeDialog();
+    }
+
+    // 添加形状
+    function addShape(shapeType) {
+      const shape = document.createElement('div');
+      shape.className = 'shape';
+      shape.style.width = '100px';
+      shape.style.height = '100px';
+      shape.style.left = (canvasContainer.offsetWidth / 2 - 50) + 'px';
+      shape.style.top = (canvasContainer.offsetHeight / 2 - 50) + 'px';
+      if (shapeType === 'circle') {
+        shape.style.borderRadius = '50%';
+      }
+      canvasContainer.appendChild(shape);
+
+      // 添加拖拽事件
+      shape.addEventListener('mousedown', function (e) {
+        selectedShape = shape;
+        const offsetX = e.clientX - shape.getBoundingClientRect().left;
+        const offsetY = e.clientY - shape.getBoundingClientRect().top;
+
+        function mouseMoveHandler(e) {
+          if (selectedShape) {
+            selectedShape.style.left = (e.clientX - offsetX) + 'px';
+            selectedShape.style.top = (e.clientY - offsetY) + 'px';
+          }
+        }
+
+        function mouseUpHandler() {
+          selectedShape = null;
+          document.removeEventListener('mousemove', mouseMoveHandler);
+          document.removeEventListener('mouseup', mouseUpHandler);
+        }
+
+        document.addEventListener('mousemove', mouseMoveHandler);
+        document.addEventListener('mouseup', mouseUpHandler);
+      });
+
+      // 放大缩小事件
+      shape.addEventListener('wheel', function (e) {
+        e.preventDefault();
+        let rect = shape.getBoundingClientRect();
+        let scaleX = (e.clientX - rect.left) / rect.width;
+        let scaleY = (e.clientY - rect.top) / rect.height;
+        let delta = e.deltaY > 0 ? 1 / scaleFactor : scaleFactor;
+        shape.style.width = rect.width * delta + 'px';
+        shape.style.height = rect.height * delta + 'px';
+        shape.style.left = rect.left - (rect.width * delta - rect.width) * scaleX + 'px';
+        shape.style.top = rect.top - (rect.height * delta - rect.height) * scaleY + 'px';
+      });
+    }
+
+    // 设置背景图片
+    function setBackgroundImage() {
+      const fileInput = document.getElementById('bgImage');
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const image = new Image();
+        image.onload = function () {
+          ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+        };
+        image.src = e.target.result;
+      };
+      reader.readAsDataURL(fileInput.files[0]);
+    }
+
+  </script>
+
+</body>
+
+</html>

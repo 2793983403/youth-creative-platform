@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: url(images/bj2.jpg) no-repeat;
+    background-size: 100%;
+    margin: 0;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 600px;
+    margin: auto;
+    background-color: #fff;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+
+  h1 {
+    text-align: center;
+  }
+
+  a {
+    display: block;
+    width: 59%;
+    padding: 10px;
+    padding-left: 230px;
+    list-style: none;
+    border: none;
+    background-color: rgb(172, 226, 231);
+    color: white;
+    font-size: 19px;
+    cursor: pointer;
+  }
+</style>
+
+<body>
+  <!DOCTYPE html>
+  <html lang="zh-CN">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户协议书</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+
+  <body>
+
+    <div class="container">
+      <h1 style="background-color: rgb(200, 222, 240);">用户协议书</h1>
+      <p>欢迎您使用我们的服务。以下是我们的服务条款，请仔细阅读。</p>
+
+      <div class="agreement">
+        <!-- 协议内容 -->
+        一、总则
+        欢迎您使用我们的青少年学习软件（以下简称“本软件”）。本协议是您（以下简称“用户”）注册、登录、使用本软件，以及使用相关服务（以下简称“服务”）所必须遵守的约定。请在注册前仔细阅读本协议的全部内容。<br>
+
+        二、用户注册与账户管理<br>
+        用户需按照本软件的指引完成注册程序，提供真实、准确的信息。<br>
+        用户应妥善保管账户信息和密码，并对账户下的所有活动负责。<br>
+        如用户发现账户安全存在问题，应立即通知我们，我们将协助处理。<br>
+        三、服务内容<br>
+        本软件旨在为用户提供高质量的学习资源和辅导服务。<br>
+        我们保留随时更改或中断服务的权利，并会提前通知用户。<br>
+        用户应合理使用本软件，不得利用软件进行任何违法活动。<br>
+        四、隐私保护<br>
+        我们承诺保护用户的个人信息，不会在未经用户同意的情况下泄露给第三方。<br>
+        用户在使用本软件时产生的数据，我们仅用于改进服务和内部研究。<br>
+        五、知识产权<br>
+        本软件内的所有内容，包括但不限于文字、图片、音频、视频等，均受知识产权法律保护。<br>
+        用户不得未经授权复制、传播或以其他方式使用这些内容。<br>
+        六、免责声明<br>
+        本软件按“现状”提供，我们不承诺满足用户的所有需求。<br>
+        对于因使用本软件造成的任何损失，我们不负赔偿责任。<br>
+        七、协议变更<br>
+        我们有权根据需要修改本协议，并通过适当方式通知用户。<br>
+        用户如不同意修改后的协议，可以停止使用本软件。<br>
+        八、法律适用与争议解决<br>
+        本协议的成立、效力、解释、履行和争议解决均适用中华人民共和国法律。<br>
+        如双方因本协议发生争议，应首先通过友好协商解决。<br>
+        通过点击“同意”并完成注册，用户表示已阅读、理解并接受本协议的所有条款，并同意受其约束。
+        <!-- 更多条款... -->
+      </div>
+
+      <a href="regist.html">同意并继续
+      </a>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+
+  </html>
+  <script>
+    document.getElementById('agreeCheckbox').addEventListener('change', function () {
+      var submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = !this.checked; // 根据复选框的选中状态启用或禁用按钮
+    });
+
+    document.getElementById('submitBtn').addEventListener('click', function () {
+      // 这里可以添加用户点击“同意并继续”后的逻辑，例如页面跳转或发送数据到服务器
+      alert('感谢您的同意，现在您可以继续操作了。');
+    });
+  </script>
+</body>
+
+</html>

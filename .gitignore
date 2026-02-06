@@ -1,0 +1,71 @@
+# 环境变量文件（包含敏感信息）
+.env
+
+# Python 相关
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# 虚拟环境
+venv/
+ENV/
+env/
+.venv
+
+# IDE 配置
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# 音频文件
+*.wav
+*.mp3
+*.mp4
+
+# 图片资源（如果图片太大）
+# tu/
+# images/
+
+# 临时文件
+*.tmp
+*.log
+tts/
+audio/
+myvoices*
+hisvoices*
+
+# 数据集文件（可能太大）
+# dialog_dataset.json
+extractedCode.txt
+
+# 错误日志
+error_log.txt

@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>限时创作</title>
+  <link rel="stylesheet" href="http://at.alicdn.com/t/font_2782973_i88dmcolper.css">
+  <!-- <link rel="stylesheet" href="alert.js"> -->
+  <link rel="stylesheet" href="alert.css">
+  <link rel="stylesheet" href="画笔工具.css">
+  <link rel="stylesheet" href="jishi.html">
+  <link rel="stylesheet" href="daojishi7.css">
+  <link rel="stylesheet" href="daojishi7.html">
+  <link rel="stylesheet" href="daojishi.js">
+  <link rel="stylesheet" href="shiyongshuom.css">
+</head>
+
+<body>
+  <style>
+    #controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    #controls input {
+      background-color: pink;
+      line-height: 50px;
+      text-align: center;
+      height: 50px;
+      width: 180;
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    #canvas-container {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      border: 4px solid #eaeaea;
+      overflow: hidden;
+      background-color: #fff;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    #canvas {
+      width: 100%;
+      height: 100%;
+    }
+
+    #text-dialog {
+      display: none;
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      background-color: #fff;
+      z-index: 10;
+    }
+
+    #text-dialog input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+
+    #text-dialog button {
+      padding: 10px 20px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+    }
+
+    #wenben {
+      width: 115px;
+      height: 62px;
+      background: url(images/文本.jpg) no-repeat 27px;
+      background-size: 52%;
+    }
+
+    #text-dialog button:hover {
+      background-color: #0056b3;
+    }
+
+
+
+    /* 倒计时的
+     */
+
+
+    .container {
+      /*       position: absolute;
+      top:31%;
+      left: 36%;
+ */
+      height: 120px;
+      width: 300px;
+      background-color: rgb(141, 205, 237);
+      border-radius: 20px;
+      text-align: center;
+      display: none;
+    }
+
+    /*     input {
+      height: 30px;
+      width: 30px;
+      background-color: antiquewhite;
+      margin: 20px;
+    }
+
+ */
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .kaishi {
+      width: 115px;
+      height: 62px;
+      background: url(images/clock.png) no-repeat 27px;
+      background-size: 53%;
+    }
+
+    #countdown {
+      position: absolute;
+      top: 23%;
+      left: 42%;
+      color: rgb(76, 238, 17);
+      line-height: 34px;
+      font-size: 23px;
+      /* margin-top: 20px; */
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .begin {
+      float: right;
+      width: 56px;
+      height: 65px;
+      background-color: rgba(247, 204, 241, 0.527);
+    }
+  </style>
+
+
+  <!-- 菜单功能 -->
+  <div class="menu">
+    <div id="countdown"></div>
+    <!-- 输入文本 -->
+    <div id="controls">
+
+      <input type="file" class="btn" id="bgImage" accept="image/*" onchange="setBackgroundImage()">
+    </div>
+    <button onclick=" addText()" id="wenben" class="btn"></button>
+
+    <div id="text-dialog">
+      <input type="text" id="textInput" placeholder="输入文本...">
+      <button onclick="insertText()">确认</button>
+      <button onclick="closeDialog()">取消</button>
+    </div>
+
+
+
+    <!-- 画笔 -->
+    <div class="btn iconfont icon-lujing98" id="drawPen" style="color: green;font-size: 30px;"></div>
+    <!-- 矩形 -->
+    <div class="btn iconfont icon-juxing" id="rect" style="color: skyblue;font-size: 30px;"></div>
+
+    <!-- 圆 -->
+    <div class="btn iconfont icon-yuan1" id="round" style="color: purple;font-size: 30px;"></div>
+    <!-- 时间 -->
+    <button class="kaishi tn  btn"></button>
+    <div class="container">
+      <h1>倒计时计时器</h1>
+      <input type="text" id="hours" placeholder="小时">
+      <input type="text" id="minutes" placeholder="分钟">
+      <input type="text" id="seconds" placeholder="秒">
+      <button onclick="startCountdown() " class="begin">确定</button>
+    </div>
+
+
+
+    <!-- 线条厚度 -->
+    <div class="btn iconfont icon-tuopu-xiantiaocuxi" id="lineThick" style="color: orange;font-size: 30px;">
+      <!-- 线条 -->
+      <ul>
+        <li class="iconfont icon-hengxian- lineWidth" style="font-size: 20px;"></li>
+        <li class="iconfont icon-hengxian- lineWidth" style="font-size: 28px;"></li>
+        <li class="iconfont icon-hengxian- lineWidth" style="font-size: 38px;"></li>
+        <li class="iconfont icon-hengxian- lineWidth" style="font-size: 53px;"></li>
+      </ul>
+    </div>
+    <!-- 颜色 -->
+    <div class="btn iconfont icon-xuanzeyanse" id="sel_color" style="color: red;font-size: 30px;">
+      <!-- 颜色块 -->
+      <ul class="color_block_ul">
+        <li class="color_block" style="background-color: orchid;"></li>
+        <li class="color_block" style="background-color: black;"></li>
+        <li class="color_block" style="background-color: pink;"></li>
+        <li class="color_block" style="background-color: red;"></li>
+        <li class="color_block" style="background-color: yellow;"></li>
+        <li class="color_block" style="background-color: green;"></li>
+        <li class="color_block" style="background-color: #99d9ea;"></li>
+        <li class="color_block" style="background-color: #c8bfe7;"></li>
+        <li class="color_block" style="background-color: #b97a57;"></li>
+        <li class="color_block" style="background-color: #c3c3c3;"></li>
+      </ul>
+    </div>
+    <!-- 橡皮擦按钮 -->
+    <div class="btn iconfont icon-noChoiceEraser eraser_btn" style="color:#fa9693;;font-size: 30px;"></div>
+    <!-- 下载图片按钮 -->
+    <div class="btn downLoad">下载图片</div>
+  </div>
+  <!-- 画布 -->
+  <canvas id="mycanvas" style="z-index: 99;"></canvas>
+  <!-- 橡皮檫模型 -->
+  <div class="eraser"></div>
+  <!-- 下载图图片的a标签 -->
+  <a href="" download="download" class="downLoad_img"></a>
+  </div>
+
+  <script src="alert.js"></script>
+  <script>
+    // 获取canvas标签
+    var mycanvas = document.querySelector('#mycanvas');
+    mycanvas.setAttribute('width', mycanvas.offsetWidth);
+    mycanvas.setAttribute('height', mycanvas.offsetHeight);
+    var ctx = mycanvas.getContext('2d');
+    var eraser = document.querySelector('.eraser');  //橡皮擦
+    let lastX = 24;
+    let lastY = 94;
+
+
+    // 画布对象
+    var draw_board = {
+      type: "null",
+      isDraw: false,
+      beginX: 0,     //鼠标在canvas画布上按下的x坐标
+      beginY: 0,     //鼠标在canvas画布上按下的y坐标
+      dataPx: 0,
+      lineWidth: 3,   //初始化线条的长度
+      color: null,   //默认颜色黑色
+
+      // 画笔
+      penFn: function (e) {
+        var x = e.pageX - mycanvas.offsetLeft;
+        var y = e.pageY - mycanvas.offsetTop;
+        lastX = x
+        lastY = y
+        ctx.beginPath();
+        ctx.fillStyle = draw_board.color;      //改变画笔的颜色·
+        ctx.arc(x, y, draw_board.lineWidth, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.closePath();
+      },
+
+
+
+      // 画矩形
+      rectFn: function (e) {
+        var x = e.pageX - mycanvas.offsetLeft;
+        var y = e.pageY - mycanvas.offsetTop;
+        ctx.beginPath();
+        ctx.strokeStyle = draw_board.color;
+        ctx.clearRect(0, 0, mycanvas.offsetWidth, mycanvas.offsetHeight);                                                                   //由于画笔是用一个个小圆构成的，所以每次都要清除画板数据，不然会导致线条的成型
+        if (draw_board.dataPx != 0) {
+          ctx.putImageData(draw_board.dataPx, 0, 0, 0, 0, mycanvas.offsetWidth, mycanvas.offsetHeight);                                          //保留画板数据
+        }
+        ctx.lineWidth = draw_board.lineWidth;
+        ctx.strokeRect(draw_board.beginX, draw_board.beginY, x - draw_board.beginX, y - draw_board.beginY);
+        ctx.closePath();
+      },
+
+      // 画圆
+      roundFn: function (e) {
+        var x = e.pageX - mycanvas.offsetLeft;
+        var y = e.pageY - mycanvas.offsetTop;
+        ctx.beginPath();
+        ctx.lineWidth = draw_board.lineWidth;
+        ctx.strokeStyle = draw_board.color;
+        ctx.clearRect(0, 0, mycanvas.offsetWidth, mycanvas.offsetHeight);
+        ctx.arc(draw_board.beginX, draw_board.beginY, Math.abs(y - draw_board.beginY), 0, 2 * Math.PI);
+        if (draw_board.dataPx != 0) {
+          ctx.putImageData(draw_board.dataPx, 0, 0, 0, 0, mycanvas.offsetWidth, mycanvas.offsetHeight);
+        }
+        ctx.stroke();
+        ctx.closePath();
+      },
+
+      // 橡皮檫
+      eraserFn: function (e) {
+        var x = e.pageX - mycanvas.offsetLeft;
+        var y = e.pageY - mycanvas.offsetTop;
+
+        eraser.style.left = x + "px";
+        eraser.style.top = y + 82 + "px";
+        ctx.beginPath();
+        ctx.clearRect(x, y, 50, 50);
+        ctx.closePath();
+      }
+    };
+
+    var btn = document.querySelectorAll('.btn');
+    function click_boxshowdow(tool) {
+      btn.forEach((item) => {
+        item.classList.remove('active');
+      });
+      tool.classList.add('active');
+    };
+
+    // 1  选中画笔
+    var drawPen = document.querySelector('#drawPen');
+    drawPen.onclick = function () {
+      draw_board.type = "pen";
+      click_boxshowdow(this);
+    }
+
+    // 2  选中矩形
+    var rect = document.querySelector('#rect');
+    rect.onclick = function () {
+      draw_board.type = "rect";
+      click_boxshowdow(this);
+    }
+
+    // 3 选中圆形
+    var round = document.querySelector('#round');
+    round.onclick = function () {
+      draw_board.type = "round";
+      click_boxshowdow(this);
+    }
+
+    // 选中线段粗细
+    var lineThick = document.querySelector('#lineThick');
+    var line_lis = document.querySelectorAll('.lineWidth');
+    var flag_line = true;
+    lineThick.onclick = function () {
+      click_boxshowdow(this);
+      if (flag_line) {
+        line_lis.forEach(item => {
+          item.style.display = "block";
+        });
+        flag_line = false;
+      } else {
+        line_lis.forEach(item => {
+          item.style.display = "none";
+        });
+        flag_line = true;
+      }
+    }
+    // 点击改变线的粗细
+    for (let i = 0; i < line_lis.length; i++) {
+      line_lis[i].onclick = function () {
+        if (i == 0) {
+          draw_board.lineWidth = 1;
+        } else if (i == 1) {
+          draw_board.lineWidth = 2;
+        } else if (i == 2) {
+          draw_board.lineWidth = 4;
+        } else {
+          draw_board.lineWidth = 7;
+        }
+      }
+    }
+
+    // 选中颜色
+    var flag_color = true;
+    var color_lis = document.querySelectorAll('.color_block');
+    var select_color = document.querySelector('#sel_color');
+    select_color.addEventListener('click', function () {
+      click_boxshowdow(this);
+      if (flag_color) {
+        color_lis.forEach(item => {
+          item.style.display = "block";
+        });
+        flag_color = false;
+      } else {
+        color_lis.forEach(item => {
+          item.style.display = "none";
+        });
+        flag_color = true;
+      }
+    });
+    // 点击改变线条的颜色
+    for (let j = 0; j < color_lis.length; j++) {
+      color_lis[j].onclick = function () {
+        switch (j) {
+          case 0:
+            draw_board.color = "orchid";
+            break;
+          case 1:
+            draw_board.color = "black";
+            break;
+          case 2:
+            draw_board.color = "pink";
+            break;
+          case 3:
+            draw_board.color = "red";
+            break;
+          case 4:
+            draw_board.color = "yellow";
+            break;
+          case 5:
+            draw_board.color = "green";
+            break;
+          case 6:
+            draw_board.color = "#99d9ea";
+            break;
+          case 7:
+            draw_board.color = "#c8bfe7";
+            break;
+          case 8:
+            draw_board.color = "#b97a57";
+            break;
+          case 9:
+            draw_board.color = "#c3c3c3";
+            break;
+        }
+      }
+    }
+
+    // 选中橡皮擦
+    var eraser_exit = true;
+    var eraser_btn = document.querySelector('.eraser_btn');
+    eraser_btn.onclick = function () {
+      click_boxshowdow(this);
+      if (eraser_exit) {
+        eraser.style.display = "block";
+        eraser_exit = false;
+      } else {
+        eraser.style.display = "none";
+        eraser_exit = true;
+      }
+      draw_board.type = "eraser";
+    }
+    // 选中下载图片
+    var num = -1;
+    var downLoad = document.querySelector('.downLoad');
+    downLoad.onclick = function () {
+      click_boxshowdow(this);
+      var url = mycanvas.toDataURL();
+      var p = {
+        content: '<img src= ' + '"' + url + '"' + '>',
+        title: '点击确定下载图片'
+      }
+      PopupWindow(p, ++num, url);
+    }
+    // 在画布中鼠标按下事件
+    mycanvas.onmousedown = function (e) {
+      if (!eraser_exit) {
+        eraser.style.display = "block";
+      }
+      draw_board.isDraw = true;
+      draw_board.beginX = e.pageX - mycanvas.offsetLeft;
+      draw_board.beginY = e.pageY - mycanvas.offsetTop;
+    }
+    // 在画布中鼠标抬起事件
+    mycanvas.onmouseup = function (e) {
+      draw_board.isDraw = false;
+      draw_board.dataPx = ctx.getImageData(0, 0, mycanvas.offsetWidth, mycanvas.offsetHeight);
+    }
+    // 在画布中鼠标移动事件
+    mycanvas.onmousemove = function (e) {
+      if (draw_board.isDraw) {
+        if (draw_board.type != 'null') {
+          var str = draw_board.type + "Fn";
+          draw_board[str](e);
+        }
+      }
+    }
+
+    // 输入文本
+    function addText() {
+      const dialog = document.getElementById('text-dialog');
+      dialog.style.display = 'block';
+    }
+
+    // 关闭文本输入对话框
+    function closeDialog() {
+      const dialog = document.getElementById('text-dialog');
+      dialog.style.display = 'none';
+      document.getElementById('textInput').value = '';
+    }
+
+    // 将文本插入画布
+    function insertText() {
+      const text = document.getElementById('textInput').value;
+      if (text) {
+        ctx.font = '24px Arial';
+
+        ctx.fillText(text, lastX, lastY); // 使用鼠标最后的位置
+      }
+      closeDialog();
+    }
+
+
+    // 设置背景图片
+    function setBackgroundImage() {
+      const fileInput = document.getElementById('bgImage');
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const image = new Image();
+        image.onload = function () {
+          ctx.drawImage(image, 0, 0, mycanvas.width, mycanvas.height);
+        };
+        image.src = e.target.result;
+      };
+      reader.readAsDataURL(fileInput.files[0]);
+    }
+
+
+    // 倒计时
+    document.querySelector('.kaishi').addEventListener('click', function () {
+      document.querySelector('.kaishi').style.display = 'none'
+      document.querySelector('.container').style.display = 'block'
+    })
+
+
+    document.querySelector('.begin').addEventListener('click', function () {
+      document.querySelector('.container').style.display = 'none'
+    })
+    function startCountdown() {
+      var hours = document.getElementById('hours').value;
+      var minutes = document.getElementById('minutes').value;
+      var seconds = document.getElementById('seconds').value;
+
+      var totalSeconds = parseInt(hours) * 3600 + parseInt(minutes) * 60 + parseInt(seconds);
+
+      var countdown = setInterval(function () {
+        if (totalSeconds <= 5) {
+          document.getElementById('countdown').style.color = 'rgba(234, 35, 48, 0.897)'
+        }
+        if (totalSeconds <= 0) {
+          clearInterval(countdown);
+          document.getElementById('countdown').innerHTML = '倒计时结束';
+          return;
+        }
+
+        totalSeconds--;
+
+        var hoursLeft = Math.floor(totalSeconds / 3600);
+        var minutesLeft = Math.floor((totalSeconds - (hoursLeft * 3600)) / 60);
+        var secondsLeft = totalSeconds - (hoursLeft * 3600) - (minutesLeft * 60);
+
+        hoursLeft = hoursLeft < 10 ? '0' + hoursLeft : hoursLeft;
+        minutesLeft = minutesLeft < 10 ? '0' + minutesLeft : minutesLeft;
+        secondsLeft = secondsLeft < 10 ? '0' + secondsLeft : secondsLeft;
+
+        document.getElementById('countdown').innerHTML = hoursLeft + ' : ' + minutesLeft + ' : ' + secondsLeft;
+      }, 1000);
+    }
+  </script>
+</body>
+
+
+
+
+
+</html>

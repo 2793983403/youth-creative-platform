@@ -1,0 +1,91 @@
+* {
+  padding: 0;
+  margin: 0;
+}
+
+.lineWidth {
+  list-style: none;
+  border-radius: 15px;
+  border: 1px solid pink;
+  height: 37px;
+  line-height: 37px;
+  display: none;
+}
+
+.lineWidth:hover {
+  background-color: skyblue;
+}
+
+.color_block {
+  display: none;
+  list-style: none;
+  margin-top: 5px;
+  height: 25px;
+  line-height: 25px;
+  width: 110px;
+  background-color: orange;
+}
+
+.color_block:hover {
+  width: 130px;
+}
+
+.color_block div {
+  display: none;
+  float: left;
+  margin-right: 7px;
+  width: 30px;
+  height: 30px;
+  background-color: skyblue;
+}
+
+body {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.menu {
+  z-index: 999;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+  height: 100px;
+
+}
+
+.btn {
+  border: 3px solid pink;
+  width: 120px;
+  height: 53px;
+  border-radius: 15px;
+  line-height: 53px;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+#mycanvas {
+  height: 100vh;
+  border: 3px solid skyblue;
+}
+
+.active {
+  box-shadow: 0 0 20px 3px gold;
+  border: 3px solid gold;
+}
+
+.eraser {
+  position: absolute;
+  display: none;
+  width: 50px;
+  height: 50px;
+  background-color: pink;
+  opacity: 0.5;
+  left: 1800px;
+}

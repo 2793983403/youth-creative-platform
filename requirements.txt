@@ -1,0 +1,34 @@
+# AI服务SDK
+zhipuai>=2.0.0
+erniebot>=1.0.0
+baidu-aip>=4.16.0
+openai>=1.0.0
+
+# Web框架
+gradio>=4.0.0
+remi>=2022.7.27
+
+# 游戏开发
+pygame>=2.5.0
+
+# 音视频处理
+pydub>=0.25.1
+PyAudio>=0.2.13
+sounddevice>=0.4.6
+
+# 图像处理
+opencv-python>=4.8.0
+Pillow>=10.0.0
+
+# 数据处理
+numpy>=1.24.0
+
+# 环境变量管理
+python-dotenv>=1.0.0
+
+# HTTP请求
+requests>=2.31.0
+
+# Jupyter支持（可选）
+ipykernel>=6.25.0
+notebook>=7.0.0

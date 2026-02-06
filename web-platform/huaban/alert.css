@@ -1,0 +1,125 @@
+.alert {
+  position: absolute;
+  z-index: 99999;
+  left: 33%;
+  top: 27%;
+  width: 450px;
+  height: 300px;
+  border: 1px solid pink;
+  background-color: white;
+}
+
+.title {
+  width: 100%;
+  height: 60px;
+  text-align: center;
+  line-height: 60px;
+  background-color: #ccc;
+  color: white;
+}
+
+.main {
+  width: 100%;
+  height: 60%;
+}
+
+.main img {
+  width: 100%;
+  height: 100%;
+}
+
+.bottom {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+  height: 20%;
+  line-height: 20%;
+  border-top: 1px solid pink;
+}
+
+/* 以下为下载图片按钮样式 */
+/* 确定按钮特效 */
+.right,
+.cancel {
+  position: relative;
+  width: 100px;
+  height: 50px;
+  border: 1px solid white;
+  transition: all 1s ease-in-out;
+  background-color: white;
+}
+
+.right:hover {
+  background-color: pink;
+  color: white;
+  transition-delay: 0.4s;
+}
+
+.right::before,
+.right::after {
+  content: '';
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border: 2px pink solid;
+  transition: width 0.2s ease-in-out 0.2s;
+}
+
+.right::before {
+  left: 0;
+  top: 0;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.right::after {
+  right: 0;
+  bottom: 0;
+  border-left: 0;
+  border-top: 0;
+}
+
+.right:hover::after,
+.right:hover::before {
+  width: 96px;
+  height: 46px;
+}
+
+/* 取消按钮特效 */
+.cancel::before,
+.cancel::after {
+  content: '';
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border: 2px orange solid;
+  transition: width 0.2s ease-in-out 0.2s;
+}
+
+.cancel::before {
+  left: 0;
+  top: 0;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.cancel::after {
+  right: 0;
+  bottom: 0;
+  border-left: 0;
+  border-top: 0;
+}
+
+.cancel:hover {
+  background-color: orange;
+  color: white;
+  transition-delay: 0.4s;
+}
+
+.cancel:hover::after,
+.cancel:hover::before {
+  width: 96px;
+  height: 46px;
+}

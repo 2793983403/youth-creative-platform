@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人登录页面</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/register.css">
+</head>
+
+<body>
+  <div class="w">
+    <header>
+      <div class="logo">
+        <a href="index.html"><i class="icon"></i>返回首页
+        </a>
+      </div>
+    </header>
+    <div class="registerarea">
+      <h3>
+        个人登录
+      </h3>
+      <div class="reg_form">
+        <form action="
+        ">
+          <ul>
+            <li> <label for="">手机号：</label> <input type="text" name="telephone" class="inp" placeholder="输入手机号"><span
+                class="error"><i></i></span></li>
+            <li> <label for="">登录密码：</label> <input type="password" name="code" class="inp"
+                placeholder="请重新输入6~20位数字字母"><span class=" error"><i></i></span></li>
+            <input type="submit" value="登录" id="" class="btn">
+            </li>
+          </ul>
+        </form>
+      </div>
+    </div>
+    <footer>
+      <div class="mod_copyright">
+        <div class="links">
+          联系我们 | 商家入驻 | 营销中心 | 友情链接 | 销售联盟 | 慧语社区 | 慧语公益 | English site
+        </div>
+        <div class="copyright">
+          地址：西安邮电大学创新创业基地二楼 邮编：10096 电话：156-651-15651 传真：010-6516156111 邮箱：6546545135131<br>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // 验证手机号
+
+    // 获取元素
+    const telephone = document.querySelector('[name=telephone]')
+
+    // 使用chang事件
+    telephone.addEventListener('change', verifyTELE)
+    //封装函数
+    function verifyTELE() {
+      const span = telephone.nextElementSibling
+      const i = span.querySelector('i')
+      const reg = /^1(3\d|4[5-9]|5[0-35-9]|6[567]|7[0-8]|8\d|9[0-35-9])\d{8}$/
+      if (!reg.test(telephone.value)) {
+        span.innerText = '输入有误,请重新输入正确11位手机号'
+        return false
+      }
+      // 合法的
+      span.innerText = ''
+      return true
+
+    }
+
+
+
+
+
+
+    // 验证密码
+
+    // 获取元素
+    const code = document.querySelector('[name=code]')
+
+    // 使用chang事件
+    code.addEventListener('change', verifyCODE)
+    //封装函数
+    function verifyCODE() {
+      const span = code.nextElementSibling
+      const i = span.querySelector('i')
+      const reg = /^[a-zA-Z0-9-_]{6,20}$/;
+      if (!reg.test(code.value)) {
+        i.classList.add('error_icon');
+        span.innerText = '输入有误,请重新输入6~20位数字字母'
+        return false
+      }
+      // 合法的
+      span.innerText = ''
+      return true
+
+    }
+
+    const form = document.querySelector('form')
+    form.addEventListener('submit', function () {
+      const queren = document.querySelector('[name=queren]')
+      if (!queren.checked) {
+        e.preventDefault()
+        if (!verifyTELE()) e.preventDefault()
+        if (!verifyCODE()) e.preventDefault()
+        if (!verifyCON()) e.preventDefault()
+        if (!verifyNAME()) e.preventDefault()
+
+      }
+    })
+
+
+  </script>
+</body>
+
+</html>

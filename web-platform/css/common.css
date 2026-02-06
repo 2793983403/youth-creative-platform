@@ -1,0 +1,413 @@
+/* 版心*/
+body {
+  background: url(../images/bj2.jpg) no-repeat fixed center bottom;
+  background-size: 100% 100%;
+  background-origin: border-box;
+}
+
+.w {
+  width: 1300px;
+  margin: 0 auto;
+  margin-top: 40px;
+  overflow: hidden;
+
+}
+
+/* 主盒子 */
+.main {
+  border-radius: 10%;
+  background-color: rgba(236, 242, 236, 0.777)
+}
+
+.style_blue {
+  color: rgb(31, 114, 168);
+}
+
+.style_red {
+  color: rgba(240, 66, 18, 0.846);
+}
+
+/* 快捷导航 */
+.shortcut {
+  height: 26px;
+  line-height: 26px;
+  background: url(../images/头部图片.jpg);
+  background-size: 100%;
+  padding: 40px;
+}
+
+.fl {
+  float: left;
+}
+
+.fr {
+  background-color: rgb(253, 253, 253);
+  width: 710px;
+  height: 50px;
+  position: relative;
+  top: -29px;
+  left: 403px;
+}
+
+.huany {
+  position: relative;
+  color: rgb(255, 85, 4);
+  background-color: rgb(253, 253, 253);
+  font-size: 20px;
+  top: 14px;
+  left: 70px;
+  width: 142px;
+  height: 31px;
+}
+
+.shortcut .fr ul li {
+  background-color: rgb(253, 253, 253);
+  padding-left: 3px;
+  float: left;
+  height: 48px;
+  line-height: 55px;
+  font-size: 20px;
+  width: 97px;
+  color: rgba(172, 226, 231);
+}
+
+.shortcut .fr ul li a {
+  color: rgba(172, 226, 231);
+}
+
+.shortcut .fr ul li:nth-child(even) {
+  width: 3px;
+  height: 33px;
+  background-color: #21afb2;
+  margin: 8px 10px 10px;
+}
+
+header {
+  padding: 0 40px 70px;
+  position: relative;
+  height: 300px;
+  /* background-color: rgba(237, 245, 247, 0.952); */
+  background: url(../images/大图2.jpg) no-repeat;
+  background-size: 100% 100%;
+}
+
+.jieshao {
+  position: relative;
+  border-radius: 9%;
+  top: 27px;
+  left: 41px;
+  width: 500px;
+  height: 252px;
+  background: linear-gradient(to top, rgb(0, 85, 106), rgb(0, 102, 121), rgb(12, 125, 153), rgb(0, 136, 163));
+  color: #fff;
+}
+
+.jieshao h1 {
+  position: relative;
+  top: -45px;
+  margin-left: 80px;
+}
+
+.jieshao a {
+  display: block;
+  padding: 50px;
+  font-size: 56px;
+  width: 400px;
+  height: 161px;
+  color: #fff;
+}
+
+.jieshao a div {
+  height: 40px;
+  width: 191px;
+  font-size: 27px;
+  padding: 0 14px;
+  color: #fff;
+  background-color: rgb(255, 85, 4);
+  margin-top: 30px;
+}
+
+footer {
+  height: 425px;
+  padding-top: 30px;
+}
+
+footer ul li {
+  float: left;
+  /* padding-left: 35px;
+  padding-top: 20px; */
+  padding: 20px 35px;
+  margin: 40px;
+  border-radius: 10%;
+  background: rgba(14, 105, 185, 0.757);
+  width: 200px;
+  height: 250px;
+}
+
+footer ul li:first-child {
+  width: 250px;
+  margin: 30px 100px;
+}
+
+footer ul li dl dt {
+  color: azure;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+footer ul li dl dd::after {
+  content: '>';
+  float: right;
+  padding-right: 20px;
+  color: azure;
+  font-size: 17px;
+}
+
+footer ul li dl dd {
+  color: azure;
+  font-size: 17px;
+  margin-bottom: 15px;
+}
+
+footer .txt h4 {
+  color: #fff;
+  font-size: 20px;
+  padding-bottom: 20px;
+}
+
+footer .txt p {
+  color: rgb(211, 226, 239);
+  font-size: 12px;
+}
+
+.mod_copyright {
+  text-align: center;
+  padding-top: 20px;
+}
+
+.links {
+  margin-bottom: 15px;
+  color: #fff;
+
+}
+
+.copyright {
+  line-height: 20px;
+  color: #fff;
+}
+
+.below {
+  height: 680px;
+  width: 100%;
+  background-color: rgba(255, 255, 255);
+  padding: 0 50px;
+}
+
+.l {
+  float: left;
+  height: 680px;
+  width: 585px;
+}
+
+.r {
+  float: right;
+  height: 680px;
+  width: 550px;
+}
+
+.creat_picture {
+  height: 320px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  /* 设置边框的颜色和宽度 */
+  border: 10px solid rgb(225, 244, 250);
+  margin: 20px 0;
+  /* background-color: rgba(101, 196, 231, 0.428); */
+  border-radius: 20%;
+  overflow: hidden;
+}
+
+.creat_ai {
+  height: 290px;
+  margin-bottom: 90px;
+  border-radius: 10%;
+  background: url(../images/大图6.jpg) no-repeat;
+  background-size: 100%;
+}
+
+/* .creat_ai div {
+  float: left;
+  height: 290px;
+  width: 250px;
+  background: url(../images/画板4.png) no-repeat;
+  background-size: 100% 100%;
+} */
+
+.creat_ai h5,
+.creat_ai h4 {
+  position: relative;
+  padding-left: 96px;
+  font-size: 28px;
+  right: -55px;
+  top: 24px;
+  height: 50px;
+  line-height: 40px;
+  width: 487px;
+  color: rgb(255, 85, 4);
+  background-color: rgb(225, 244, 250);
+}
+
+.creat_ai h5 {
+  font-size: 30px;
+  padding-left: 93px;
+  color: rgb(1, 72, 93);
+}
+
+.creat_ai:hover {
+  transform: scale(1.1) translateZ(10px);
+}
+
+.creat_picture h5 {
+  background-color: rgb(255, 255, 255);
+  position: relative;
+  right: -176px;
+  top: 25px;
+  height: 125px;
+  width: 286px;
+  font-size: 30px;
+  color: #16acd5;
+  padding: 16px 23px;
+}
+
+
+.lunbo {
+  height: 320px;
+  width: 100%;
+  background-image: url(../images/大图8.jpg);
+  /* 添加立体边框效果 */
+  /* background: url(../images/时钟.png) no-repeat; */
+  background-size: 100%;
+}
+
+.lunbo a {
+  display: block;
+  position: relative;
+  height: 76px;
+  width: 190px;
+  left: 204px;
+  top: 13px;
+  line-height: 80px;
+  border-radius: 50%;
+  padding-left: 33px;
+  font-size: 21px;
+  background: rgb(37, 170, 227);
+  color: #fff;
+  transition: transform 0.3s ease;
+  /* 设置盒子为3D空间 */
+  transform-style: preserve-3d;
+}
+
+.lunbo a:hover {
+  /* 鼠标悬停时放大盒子，并通过Z轴轻微位移增加立体感 */
+  transform: scale(1.1) translateZ(10px);
+}
+
+.r .pingt,
+.teacher {
+  overflow: hidden;
+  font-size: 20px;
+  color: #16acd5;
+  padding: 10px 20px;
+  /* border: 3px solid rgb(170, 224, 238); */
+  float: left;
+  height: 600px;
+  width: 46%;
+  margin: 0 5px;
+  background-color: rgb(170, 224, 238);
+  border-radius: 20%;
+}
+
+.r .pingt {
+  background: url(../images/大图4.jpg) no-repeat;
+  background-size: 100% 100%;
+}
+
+.r .teacher {
+  background: url(../images/大图5.jpg) no-repeat;
+  background-size: 100% 100%;
+}
+
+.r .pingt .js1 {
+  width: 179px;
+  position: relative;
+  left: 20px;
+  top: 306px;
+  height: 268px;
+  padding: 30px 0px;
+  background: rgb(225, 245, 250);
+}
+
+.r .pingt .js1 p,
+.r .teacher .js2 p {
+  font-size: 13px;
+}
+
+.r .teacher .js2 {
+  position: relative;
+  width: 176px;
+  left: 17px;
+  top: 302Px;
+  padding: 30px 0px;
+  height: 266px;
+  background: rgb(225, 245, 250);
+}
+
+.r .dianji {
+  position: relative;
+  top: 15px;
+  left: 12px;
+  padding-left: 15px;
+  border-radius: 20%;
+  padding-bottom: 5px;
+  height: 60px;
+  line-height: 60px;
+  width: 150px;
+  background: rgb(247, 93, 5);
+  color: rgb(255, 255, 255);
+}
+
+.r .dianji a {
+  color: rgb(255, 255, 255);
+}
+
+.r .dianji:hover {
+  transform: scale(1.1) translateZ(10px);
+}
+
+.pic1,
+.pic2 {
+  height: 40%;
+}
+
+.pic1 {
+  background: url(../images/拼图1.jpg) no-repeat;
+  background-size: 100%;
+}
+
+.pic2 {
+  background: url(../images/教师2.jpg) no-repeat;
+  background-size: 100%;
+}
+
+.picc {
+  position: absolute;
+  height: 161px;
+  width: 100px;
+  right: -548px;
+  top: -17px;
+  background: url(../images/大图3.jpg) no-repeat;
+  background-size: 100%;
+}
+
+a:hover {
+  transform: scale(1.1) translateZ(10px);
+}
